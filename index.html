@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Slee in de storm</title>
-<meta name="claude:search" content="Dutch cooperative Christmas game for a family in the car, each on their own tablet or phone. Every screen is a different control panel for ages 5, 8, 10 or a grown-up. Players shout the order on their screen, and whoever has that button must press it in time. Devices stay in step through a shared game code and a joint start, without a network connection. Dusk-coloured picture of a flying car. Similar to Spaceteam.">
+<meta name="claude:search" content="Dutch Christmas party games for a family in the car, each on their own tablet or phone. In one game every screen is a control panel and players shout orders to each other, similar to Spaceteam. The other is a set of silly rounds: guess whose screen farted, slap a flying doughnut, charades and a fart concert of Jingle Bells. Screens join with a QR code and stay in step by a shared code and the clock.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -59,10 +59,21 @@ ol{margin:0;padding-left:22px;display:grid;gap:8px}.err{color:#ffd0c4}
 .opts{display:flex;gap:5px;width:100%}.opts button{flex:1;padding:4px 2px;min-height:44px;font-size:clamp(16px,3.4vw,22px);border-radius:10px;box-shadow:none}.opts .on{background:var(--dark);color:var(--ink)}
 .frozen #panel{opacity:.35;animation:shake .3s}.yes #panel{outline:6px solid var(--mint);outline-offset:-2px;border-radius:20px}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 #over{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:var(--bg);padding:20px}#over .big{font-size:clamp(46px,13vw,96px)}#over p{font-size:20px;max-width:24em}
+.qr{background:#fff;border-radius:18px;padding:8px;width:min(260px,100%);margin:auto;line-height:0}.qr svg{width:100%;height:auto}
+.pick{display:flex;gap:12px;align-items:center;font-weight:800}.pick input{width:28px;min-height:28px;accent-color:var(--red)}
+.game{display:grid;gap:4px;text-align:left;padding:14px 18px}.game small{font:600 16px/1.35 Nunito,sans-serif}
+#party{position:fixed;inset:0;background:var(--c,#7d1650);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;overflow:hidden;touch-action:none}
+#party .big{font-size:clamp(34px,9vw,72px)}#party p{font-size:20px;max-width:26em}#party>svg{width:min(38vh,60vw);height:auto;flex:0 1 auto}
+#who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(620px,100%)}#who button{display:grid;justify-items:center;gap:4px;font-size:20px}#who svg{width:clamp(64px,14vh,110px)}#who .on{background:var(--mint);outline:5px solid #fff}#who .no{opacity:.35}
+#score{position:absolute;top:12px;right:18px;font:28px "Lilita One",Impact,sans-serif}
+#ball{position:absolute;width:min(42vw,34vh);padding:0;background:none;box-shadow:none;transform:translate(-50%,-50%);line-height:0}#ball svg{width:100%}#ball.sq svg{transform:scale(1.5,.35)}
+#line{position:absolute;left:0;right:0;top:74%;height:12px;background:#fff}.note{position:absolute;left:50%;top:0;width:clamp(80px,20vh,130px);margin-left:calc(clamp(80px,20vh,130px)/-2);will-change:transform;line-height:0}.note.hit{opacity:0}
+.shake{animation:shake .25s}
 #snow{position:fixed;inset:0;touch-action:none;background:#7d1650}#snow i{position:absolute;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 30%,#fff,#e9c9dc)}#snow i.x{visibility:hidden}
 #snow .big{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(34px,9vw,64px);text-align:center;pointer-events:none;z-index:2;color:#fff;-webkit-text-stroke:8px var(--dark);paint-order:stroke fill}
 </style>
 <main id="app"><h1>Slee in de storm</h1></main>
+<script src="qr.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app');
@@ -93,6 +104,13 @@ const I={
  sok:pa('M15 8h17v20q-1 16-16 16-10 0-8-9 9-2 7-10z',R)+pa('M12 3h23v9H12z',W)+li('M15 19h17M15 26h17',W),
  oliebol:ci(24,26,18,B)+ci(24,23,15,'#c4844d')+pa('M10 17q14-14 28 0-5 4-10 1t-9 3-9-4z',W)+ci(16,29,2,D)+ci(28,31,2,D),
  boom:pa('M24 2l13 16h-6l10 12h-7l9 10H5l9-10H7l10-12h-6z',G)+pa('M20 40h8v7h-8z',B)+ci(22,18,2,Y)+ci(29,28,2,R)+ci(17,33,2,Y),
+ aap:ci(8,22,6,B)+ci(40,22,6,B)+ci(24,23,17,B)+pa('M12 24q0-10 12-6 12-4 12 6 0 14-12 14T12 24z',P)+ci(18,22,2,D)+ci(30,22,2,D)+li('M16 31q8 7 16 0',D,2),
+ kip:ci(24,28,16,W)+ci(24,16,10,W)+pa('M17 8q2-6 5-2 3-6 5 0 5-2 4 4z',R)+ci(20,15,2,D)+ci(28,15,2,D)+pa('M20 19h8l-4 6z','#ff8a1f')+li('M18 43v4M30 43v4','#ff8a1f'),
+ kat:pa('M8 6l10 7h12L40 6v22q0 15-16 15T8 28z','#5b4a6b')+ci(17,23,3,Y)+ci(31,23,3,Y)+pa('M21 29h6l-3 4z',R)+li('M4 28l10 2M4 35l10-2M44 28l-10 2M44 35l-10-2',W,2),
+ varken:pa('M8 8l10 5H8zM40 8l-10 5h10z','#e86a92')+ci(24,25,18,'#ff9ab0')+'<ellipse cx="24" cy="30" rx="8" ry="6" fill="#e86a92"/>'+ci(21,30,2,D)+ci(27,30,2,D)+ci(17,20,2,D)+ci(31,20,2,D),
+ spook:pa('M8 45V22Q8 3 24 3t16 19v23l-6-5-5 5-5-5-5 5-5-5z',W)+ci(18,20,3,D)+ci(30,20,3,D)+'<ellipse cx="24" cy="29" rx="4" ry="6" fill="#2b0620"/>',
+ robot:pa('M8 12h32v28H8z','#7f8fa6')+li('M24 12V4',D)+ci(24,4,3,R)+pa('M14 19h7v7h-7zM27 19h7v7h-7z',Y)+li('M14 33h20',D,4)+pa('M3 20h5v11H3zM40 20h5v11h-5z',D),
+ wolk:ci(14,30,10,'#a8d65c')+ci(25,22,13,'#a8d65c')+ci(36,31,9,'#a8d65c')+ci(25,33,9,'#a8d65c')+ci(20,25,2,D)+ci(30,25,2,D)+li('M20 32q5 4 10 0',D,2),
  wafel:ci(24,24,19,'#c97a32')+li('M12 12l24 24M20 6l22 22M6 20l22 22M36 12L12 36M28 6L6 28M42 20L20 42',B,2)};
 const svg=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${I[k]}</svg>`;
 const C=['#ff9ab0','#9adcf5','#c9a7f2','#8fe3b8','#ffb27a','#f6e58a'],LR=['links','rechts'],AU=['aan','uit'],N=n=>Array.from({length:n},(_,i)=>String(i+1));
@@ -105,23 +123,50 @@ const PAN=[
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const LV=[15,12.5,10.5],SL=5,STORM=10,cnt=code=>code%2?4:3;
 // Dezelfde code geeft op elk apparaat exact hetzelfde schema, dus er is geen verbinding nodig.
-const plan=code=>{const r=rng(code*7919),n=cnt(code),ev=[],last={};let t=0;
+const mode=code=>code>>1&1; // bit 1 van de code = welk spel, bit 0 = met of zonder bijrijder
+const storm=code=>{const r=rng(code*7919),n=cnt(code),ev=[],last={};let t=0;
  LV.forEach((T,l)=>{ev.push({k:'lvl',l,t,d:5});t+=5;
   for(let s=0;s<SL;s++){const sh=1+(r()*(n-1)|0),o=[];
    for(let g=0;g<n;g++){const to=(g+sh)%n;let c=r()*6|0;if(c===last[to])c=(c+1)%6;last[to]=c;const op=PAN[to].c[c][2],a=1+(r()*4|0);o[g]={to,c,o:op?r()*op.length|0:0,a}}
    ev.push({k:'slot',l,s,t,d:T,o});t+=T}
   ev.push({k:'storm',l,t,d:STORM});t+=STORM});ev.push({k:'end',t,d:1e9});return ev};
+const DOE=['die heel nodig moet plassen','op spekglad ijs','die een scheet probeert te verstoppen','met een gloeiend hete oliebol in de mond','die bijna moet niezen','die verliefd is op de chauffeur','in slow motion','met jeuk aan zijn billen'];
+const DIER=['aap','kip','kat','varken','spook','robot','rendier','sneeuwpop','baard'],HEET={aap:'aap',kip:'kip',kat:'kat',varken:'varken',spook:'spook',robot:'robot',rendier:'rendier',sneeuwpop:'sneeuwpop',baard:'kerstman'};
+const E4=330,F4=349,G4=392,C4=262,D4=294,HALF=[[E4,1],[E4,1],[E4,2],[E4,1],[E4,1],[E4,2],[E4,1],[G4,1],[C4,1.5],[D4,.5],[E4,4],[F4,1],[F4,1],[F4,1.5],[F4,.5],[F4,1],[E4,1],[E4,1],[E4,.5],[E4,.5]];
+const JB=[...HALF,[E4,1],[D4,1],[D4,1],[E4,1],[D4,2],[G4,2],...HALF,[G4,1],[G4,1],[F4,1],[D4,1],[C4,4]];
+const boel=code=>{const r=rng(code*7919),n=cnt(code),ev=[];let t=0;const add=(k,d,o={})=>{ev.push({k,t,d,id:ev.length,...o});t+=d};
+ const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=r()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},ids=[...Array(n).keys()];
+ const seq=m=>{const o=[];while(o.length<m){let b=mix(ids);if(b[0]===o.at(-1))b=[...b.slice(1),b[0]];o.push(...b)}return o.slice(0,m)};
+ const one=w=>{add('stil',4.5,{w,at:1.5+r()*2});add('vote',10,{w,q:'Wie liet die scheet?'});add('rev',4,{w,tx:'deed het!'})};
+ const cul=mix(ids);
+ add('uitleg',7,{i:'wolk',c:'#2f7d4f',h:'Wie liet die scheet?',p:'Wees muisstil. Eén scherm laat straks een scheet. Welk scherm was het?'});one(cul[0]);one(cul[1]);
+ add('uitleg',7,{i:'oliebol',c:'#a8431f',h:'Mep de oliebol!',p:'De oliebol springt van scherm naar scherm. Zit hij bij jou? Meppen!'});
+ const hops=[],hs=seq(24);let ht=.5;hs.forEach((w,i)=>{const d=1.7-i*.035;hops.push({t:ht,d,w,x:25+r()*50,y:30+r()*45});ht+=d});add('mep',ht+.5,{hops});
+ add('uitleg',7,{i:'aap',c:'#6a3fa0',h:'Doe eens gek!',p:'Eén iemand doet iets na. Geluid en gekke bekken mogen, woorden niet. Riem om! De rest raadt.'});
+ const doe=mix(DOE);mix(ids).forEach((w,i)=>{const o=mix(DIER).slice(0,4),a=r()*4|0;add('act',17,{w,o,a,doe:doe[i]});add('actr',4,{w,o,a})});
+ const lang=r()*n|0,rij=mix(ids);add('uitleg',7,{i:'wolk',c:'#2f7d4f',h:'Scheetparade!',p:'Nu laat elk scherm er eentje, om de beurt. Welke duurt het langst?'});add('rij',n*2.3+.7,{rij,w:lang});add('vote',10,{w:lang,q:'Wie had de langste?'});add('rev',4,{w:lang,tx:'had de langste!'});
+ add('uitleg',8,{i:'muziek',c:'#a3174f',h:'Het grote scheetconcert',p:'Samen spelen jullie Jingle Bells. Tik als het wolkje op de witte streep valt!'});
+ const ns=seq(JB.length);let nt=3;const notes=JB.map(([f,b],i)=>{const o={t:nt,f,w:ns[i],i};nt+=b*.56;return o});add('con',nt+.3,{notes});
+ add('ram',8);ev.push({k:'end',t,d:1e9});return ev};
+const plan=code=>mode(code)?boel(code):storm(code);
+const URL_='https://jacquesmaas2.github.io/Slee-in-de-Storm/';
+const qr=c=>{try{const q=qrcode(0,'M');q.addData(URL_+(c?'#spel'+c:''));q.make();return `<div class="qr" role="img" aria-label="QR-code naar het spel">${q.createSvgTag({cellSize:4,margin:8,scalable:true})}</div>`}catch{return `<p>${URL_}</p>`}};
 let S=ls('slee')||{s:'home'},ctx,raf=0,E=[],cur=-1,did=false,ice=0,mute=false;
 const beep=(f,d=.12,type='triangle',v=.25)=>{if(mute)return;try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ctx.destination);o.start();o.stop(t+d)}catch{}};
+const fart=(d=.8,f=95,v=.55)=>{try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),l=ctx.createOscillator(),lg=ctx.createGain(),am=ctx.createGain(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+ o.type='sawtooth';o.frequency.setValueAtTime(f,t);for(let x=.06;x<d-.08;x+=.07)o.frequency.linearRampToValueAtTime(f*(f>200?1+(Math.random()-.5)*.03:.75+Math.random()*.6),t+x);o.frequency.linearRampToValueAtTime(f*.6,t+d);
+ l.type='square';l.frequency.setValueAtTime(34,t);l.frequency.linearRampToValueAtTime(17,t+d);lg.gain.value=.45;am.gain.value=.55;l.connect(lg).connect(am.gain);lp.type='lowpass';lp.frequency.value=f>200?1800:1300;lp.Q.value=4;
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d*.75);g.gain.linearRampToValueAtTime(.001,t+d);o.connect(am).connect(lp).connect(g).connect(ctx.destination);o.start(t);l.start(t);o.stop(t+d);l.stop(t+d)}catch{}};
 const tune=a=>a.forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110));
 const say=t=>{if(mute)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';const v=speechSynthesis.getVoices().find(v=>/^nl.NL/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
 const V={
- home:()=>`<h1>Slee in de storm</h1><p>Vlieg samen de slee door de storm. Iedereen heeft een eigen scherm vol knoppen. Kies wie jij bent.</p><div class="roles">${PAN.map((p,i)=>`<button data-a="role" data-i="${i}">${svg(p.i)}${p.n}<small>${p.a}</small></button>`).join('')}</div>`,
+ home:()=>`<h1>Slee in de storm</h1><p>${S.join?`Je doet mee met spel ${S.join}. Wie ben jij?`:'Twee kerstspellen voor met z’n allen, elk op een eigen scherm. Wie ben jij?'}</p><div class="roles">${PAN.map((p,i)=>`<button data-a="role" data-i="${i}">${svg(p.i)}${p.n}<small>${p.a}</small></button>`).join('')}</div>${S.join?'':'<button data-a="qr">QR-code voor de andere schermen</button>'}`,
+ qr:()=>`<h1>Scan en speel mee</h1>${qr()}<p class="center">Richt de camera van de andere tablet of telefoon hierop.</p><button data-a="home">Terug</button>`,
  code:()=>`<h1>${PAN[S.r].n}</h1><div class="card"><h2>Meedoen</h2><p>Typ de spelcode van het eerste scherm.</p><input id="code" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Spelcode"><p class="err" id="err"></p><button class="go" data-a="join">Doe mee</button></div>
- <div class="card"><h2>Of maak de code</h2><p>Dat doet maar één scherm.</p>${S.r<3?'<button data-a="make" data-i="3">Alleen de 3 tablets</button>':''}<button data-a="make" data-i="4">3 tablets en de bijrijder</button></div><button class="lite" data-a="home">Terug</button>`,
- lobby:()=>`<div class="card center"><p>Spelcode, op elk scherm dezelfde</p><div class="big code">${S.code}</div><p>${cnt(S.code)===4?'Meedoen: 5, 8, 10 jaar en de bijrijder':'Meedoen: 5, 8 en 10 jaar'}</p></div>
- <button class="go" data-a="start">Start, allemaal tegelijk!</button><ol><li>Bovenaan staat een opdracht. Roep hem hard!</li><li>Hoor je een knop die op jouw scherm zit? Druk erop.</li><li>Verkeerde knop? Dan bevriest je scherm even.</li><li>De chauffeur telt af: 3, 2, 1, start.</li></ol><button class="lite" data-a="home">Ander paneel</button>`,
- end:()=>{const n=cnt(S.code);return `<div class="card center"><p>Jij hebt gered</p><div class="big code">${S.pts}</div><p>van de 18 cadeaus</p></div><h2>Tel alle schermen bij elkaar op</h2><ol style="list-style:none;padding:0"><li><b>${n*15} of meer:</b> legendarische sleebemanning. De chauffeur moet zingen.</li><li><b>${n*10} tot ${n*15-1}:</b> veilig geland, met een deuk.</li><li><b>Minder dan ${n*10}:</b> neergestort in een berg oliebollen.</li></ol><button class="go" data-a="again">Nog een keer</button><button class="lite" data-a="home">Ander paneel</button>`}
+ <div class="card"><h2>Of begin een nieuw spel</h2><p>Dat doet maar één scherm. De rest scant daarna de QR-code.</p>${S.r<3?'<label class="pick"><input type="checkbox" id="bij" checked>De bijrijder doet mee</label>':''}<button class="game go" data-a="make" data-m="1">Gekke boel<small>Scheten raden, oliebollen meppen en een scheetconcert</small></button><button class="game" data-a="make" data-m="0">Slee in de storm<small>Roep opdrachten en druk op tijd op de juiste knop</small></button></div><button class="lite" data-a="home">Terug</button>`,
+ lobby:()=>`<h1>${mode(S.code)?'Gekke boel':'Slee in de storm'}</h1><div class="card center"><p>Scan om mee te doen, of typ de code</p>${qr(S.code)}<div class="big code">${S.code}</div><p>${cnt(S.code)===4?'Meedoen: 5, 8, 10 jaar en de bijrijder':'Meedoen: 5, 8 en 10 jaar'}</p></div>
+ <button data-a="test">Test het geluid</button><p>Niks te horen? Zet het volume omhoog en de stille stand uit.</p><button class="go" data-a="start">Start, allemaal tegelijk!</button>${mode(S.code)?'':'<ol><li>Bovenaan staat een opdracht. Roep hem hard!</li><li>Hoor je een knop die op jouw scherm zit? Druk erop.</li><li>Verkeerde knop? Dan bevriest je scherm even.</li></ol>'}<p>De chauffeur telt af: 3, 2, 1, start.</p><button class="lite" data-a="home">Ander paneel</button>`,
+ end:()=>{const n=cnt(S.code);if(mode(S.code))return `<div class="card center"><p>${PAN[S.r].n}, jij hebt</p><div class="big code">${S.pts}</div><p>punten</p></div><h2>${S.pts>=35?'Opperscheet van het Noorden':S.pts>=22?'Gediplomeerd oliebollenmepper':'Klein maar stinkend windje'}</h2><p>Roep allemaal je punten. De winnaar kiest het volgende liedje, de verliezer doet het als scheet.</p><button class="go" data-a="again">Nog een keer</button><button data-a="other">Nu Slee in de storm</button><button class="lite" data-a="home">Ander paneel</button>`;return `<div class="card center"><p>Jij hebt gered</p><div class="big code">${S.pts}</div><p>van de 18 cadeaus</p></div><h2>Tel alle schermen bij elkaar op</h2><ol style="list-style:none;padding:0"><li><b>${n*15} of meer:</b> legendarische sleebemanning. De chauffeur moet zingen.</li><li><b>${n*10} tot ${n*15-1}:</b> veilig geland, met een deuk.</li><li><b>Minder dan ${n*10}:</b> neergestort in een berg oliebollen.</li></ol><button class="go" data-a="again">Nog een keer</button><button data-a="other">Nu Gekke boel</button><button class="lite" data-a="home">Ander paneel</button>`}
 };
 const store=()=>ls('slee',S);
 const draw=()=>{cancelAnimationFrame(raf);document.body.className='';app.innerHTML=V[S.s]();store();scrollTo(0,0)};
@@ -131,14 +176,47 @@ const order=e=>{const o=e.o[S.r],c=PAN[o.to].c[o.c],v=c[2]?.[o.o];let tx=c[1];if
  return{h:`<div style="background:${C[o.c]};border-radius:16px;line-height:0">${svg(c[0])}</div><div><p>Roep hard:</p><div class="big">${tx}!</div></div>`,s:c[1]+(v?(/\d/.test(v)?' op ':' ')+v:'')}};
 const layout=()=>{document.body.className='play'+(S.r===0?' kid':'');
  app.innerHTML=`<div id="order"><div id="otx" style="display:contents"></div><div id="pts"><b>${S.pts}</b><small>gered</small></div><div id="time"></div></div><div id="panel">${PAN[S.r].c.map((c,i)=>c[2]?`<div class="ctl" style="--c:${C[i]}">${svg(c[0])}<b>${c[1]}</b><div class="opts">${c[2].map((o,j)=>`<button data-c="${i}" data-o="${j}" aria-label="${c[1]} ${o}">${o}</button>`).join('')}</div></div>`:`<button class="ctl" style="--c:${C[i]}" data-c="${i}" data-o="0">${svg(c[0])}<b>${c[1]}</b></button>`).join('')}</div><div id="lay"></div>`};
-const enter=(e,left)=>{did=false;const lay=$('#lay');lay.innerHTML='';document.body.classList.remove('yes','frozen');ice=0;
+const win=(k,n=1)=>{if(S.got.includes(k))return;S.got.push(k);S.pts+=n;store();const x=$('#score');if(x)x.textContent=S.pts};
+const who=(q,sub='')=>`<div class="big">${q}</div><p>${sub}</p><div id="who">${PAN.slice(0,cnt(S.code)).map((p,i)=>`<button data-p="${i}">${svg(p.i)}${p.n}</button>`).join('')}</div>`;
+const party=(h,c)=>{app.innerHTML=`<div id="party" style="--c:${c||'#7d1650'}">${h}<div id="score">${S.pts}</div></div>`};
+let done=new Set;
+const P_={
+ uitleg(e){party(`${svg(e.i)}<div class="big">${e.h}</div><p>${e.p}</p>`,e.c);tune([392,523]);if(!S.r)say(e.h+' '+e.p)},
+ stil(){party('<div class="big">Ssst...</div><p>Muisstil. Luister goed.</p>','#173d2a')},
+ vote(e){party(who(e.q,e.w===S.r&&e.q.includes('liet')?'Psst, jij was het. Kijk onschuldig en wijs iemand anders aan.':'Tik het scherm aan'),'#2f7d4f')},
+ rev(e){party(`${svg(PAN[e.w].i)}<div class="big">${PAN[e.w].n} ${e.tx}</div>`,'#2f7d4f');if(e.w===S.r)fart(1.2,80)},
+ rij(){party('<div class="big">Luister...</div><p>Welke scheet duurt het langst?</p>','#173d2a')},
+ mep(){party('<div class="big" id="msg"></div><button id="ball" hidden aria-label="Oliebol">'+svg('oliebol')+'</button>','#a8431f')},
+ act(e){const m=e.w===S.r;party(m?`<p>Laat niemand meekijken. Doe na:</p>${svg(e.o[e.a])}<div class="big">Een ${HEET[e.o[e.a]]}</div><p>${S.r?e.doe:'Zo gek als je kunt!'}</p><button data-p="0">Iemand lachte!</button>`:`<div class="big">Wat doet ${PAN[e.w].n} na?</div><div id="who">${e.o.map((o,i)=>`<button data-p="${i}">${svg(o)}${HEET[o]}</button>`).join('')}</div>`,'#6a3fa0');beep(700)},
+ actr(e){party(`${svg(e.o[e.a])}<div class="big">Het was een ${HEET[e.o[e.a]]}!</div>`,'#6a3fa0');tune([523,659,784])},
+ con(e){party(`<div id="line"></div>${e.notes.filter(n=>n.w===S.r).map(n=>`<div class="note" data-n="${n.i}" style="transform:translateY(-300px)">${svg('wolk')}</div>`).join('')}`,'#a3174f')},
+ ram(){party(`${svg('wolk')}<div class="big">GROTE FINALE!</div><p>Ram op je scherm!</p>`,'#e4263d');if(!S.r)say('Grote finale!')}
+};
+const once=(k,f)=>{if(!done.has(k)){done.add(k);f()}};
+const frame=(e,x)=>{
+ if(e.k==='stil'&&x>=e.at&&e.w===S.r)once(e.id,()=>fart(.9,85+Math.random()*40));
+ if(e.k==='rij')e.rij.forEach((w,i)=>{if(x>=.7+i*2.3&&w===S.r)once(e.id+'-'+i,()=>fart(w===e.w?1.9:1.15,75+w*20))});
+ if(e.k==='mep'){const h=e.hops.findLast(h=>x>=h.t),b=$('#ball'),m=$('#msg');if(!h)return;const i=e.hops.indexOf(h);if(b.dataset.i!=i){b.dataset.i=i;b.className='';b.hidden=h.w!==S.r;b.style.left=h.x+'%';b.style.top=h.y+'%';m.textContent=h.w===S.r?'':'Hij is bij '+PAN[h.w].n+'!';if(h.w===S.r)beep(900,.08)}}
+ if(e.k==='con'){const H=innerHeight;for(const el of app.querySelectorAll('.note')){const n=e.notes[el.dataset.n];el.style.transform=`translateY(${H*.74*(1-(n.t-x)/2)-el.offsetHeight/2}px)`;if(x>n.t+.6)el.style.opacity=0}}};
+const poke=b=>{const e=E[cur];if(!e)return;const x=(Date.now()-S.t0)/1e3-e.t,p=b?.dataset.p;
+ if(e.k==='vote'&&p&&!done.has('v'+e.id)){done.add('v'+e.id);b.classList.add('on');const bluf=e.w===S.r&&e.q.includes('liet');if(bluf?+p!==S.r:+p===e.w)win('b'+e.id,3);beep(600)}
+ if(e.k==='act'&&p&&!done.has('v'+e.id)){done.add('v'+e.id);b.classList.add('on');if(e.w===S.r||+p===e.a)win('b'+e.id,3);beep(600)}
+ if(e.k==='mep'&&b?.id==='ball'){const i=b.dataset.i;if(!S.got.includes('m'+i)){win('m'+i);b.classList.add('sq');fart(.3,130)}}
+ if(e.k==='con'){let m=null;for(const n of e.notes)if(n.w===S.r&&!S.got.includes('c'+n.i)&&Math.abs(n.t-x)<.4&&(!m||Math.abs(n.t-x)<Math.abs(m.t-x)))m=n;if(m){fart(.42,m.f,.6);win('c'+m.i);$(`.note[data-n="${m.i}"]`).classList.add('hit')}}
+ if(e.k==='ram'){fart(.2+Math.random()*.5,70+Math.random()*180);const g=$('#party>svg');g.style.transform=`rotate(${Math.random()*50-25}deg) scale(${.8+Math.random()*.6})`}};
+const enter=(e,left)=>{if(e.k==='end'){S.s='end';draw();tune([523,659,784,1047,784,1047]);return false}
+ if(mode(S.code)){P_[e.k](e);return true}
+ did=false;const lay=$('#lay');lay.innerHTML='';document.body.classList.remove('yes','frozen');ice=0;
  if(e.k==='lvl'){lay.innerHTML=`<div id="over"><div class="big">${['Opstijgen!','Sneller!','Volle turbo!'][e.l]}</div><p>${['Roep wat bovenaan staat. Luister naar de rest.','De storm trekt aan. Nog harder roepen!','Laatste stuk. Alles op alles!'][e.l]}</p></div>`;$('#otx').innerHTML='';tune([392,523,659]);if(!S.r)say(['Opstijgen!','Sneller!','Volle turbo!'][e.l])}
  if(e.k==='slot'){const o=order(e);$('#otx').innerHTML=o.h;beep(700,.1);if(!S.r)say(o.s)}
  if(e.k==='storm'&&left>1){let h='';for(let i=0;i<48;i++)h+=`<i style="left:${(i%6)*17-3}%;top:${(i/6|0)*12.8-3}%;width:22%;height:18%"></i>`;lay.innerHTML=`<div id="snow">${h}<div class="big">Sneeuwstorm!<br>Veeg je scherm schoon</div></div>`;beep(130,.8,'sawtooth',.15);if(!S.r)say('Sneeuwstorm! Veeg je scherm schoon!')}
- if(e.k==='end'){S.s='end';draw();tune([523,659,784,1047,784,1047]);return false}return true};
-const loop=()=>{const t=(Date.now()-S.t0)/1e3;let i=E.length-1;while(i&&E[i].t>t)i--;const e=E[i],left=e.t+e.d-t;if(i!==cur){cur=i;if(!enter(e,left))return}
+ return true};
+const loop=()=>{const t=(Date.now()-S.t0)/1e3;
+ if(t<0){const c=Math.ceil(-t);if(cur!==-9-c){if(cur>-9){party(`<p>Start over</p><div class="big" id="cd" style="font-size:38vmin"></div><p>Zien jullie allemaal hetzelfde getal? Zo niet, ga terug en start nog eens samen.</p><button data-a="back">Terug</button>`)}cur=-9-c;$('#cd').textContent=c;beep(c<4?900:500,.07)}raf=requestAnimationFrame(loop);return}
+ if(cur<-1&&!mode(S.code))layout();let i=E.length-1;while(i&&E[i].t>t)i--;const e=E[i],left=e.t+e.d-t;if(i!==cur){cur=i;if(!enter(e,left))return}
+ if(mode(S.code)){frame(e,t-e.t);raf=requestAnimationFrame(loop);return}
  $('#time').style.transform=`scaleX(${e.k==='slot'?Math.max(0,left/e.d):0})`;if(ice&&Date.now()>ice){ice=0;document.body.classList.remove('frozen')}raf=requestAnimationFrame(loop)};
-const play=()=>{E=plan(S.code);cur=-1;layout();loop()};
+const play=()=>{E=plan(S.code);cur=-2;done=new Set;document.body.className='play';loop()};
 const press=b=>{const e=E[cur],m=mine();if(e?.k!=='slot'||ice)return;const c=+b.dataset.c,o=+b.dataset.o;
  if(PAN[S.r].c[c][2])b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
  if(did)return;const key=e.l+'-'+e.s;
@@ -146,17 +224,19 @@ const press=b=>{const e=E[cur],m=mine();if(e?.k!=='slot'||ice)return;const c=+b.
  else{ice=Date.now()+(S.r?1600:900);document.body.classList.add('frozen');beep(140,.3,'square',.12)}};
 const wipe=ev=>{const s=$('#snow');if(!s)return;for(const[dx,dy]of[[0,0],[-35,0],[35,0],[0,-35],[0,35]]){const x=document.elementFromPoint(ev.clientX+dx,ev.clientY+dy);if(x?.matches?.('#snow i'))x.classList.add('x')}
  const k='storm'+E[cur].l;if(!did&&!s.querySelector('i:not(.x)')){did=true;s.querySelector('.big').textContent='Schoon!';if(!S.got.includes(k)){S.got.push(k);S.pts++;pts()}tune([660,880,1320])}};
-const A={home(){S={s:'home'};draw()},role(b){S={s:'code',r:+b.dataset.i};draw()},
- make(b){const n=+b.dataset.i;let c=100+(Math.random()*900|0);if(cnt(c)!==n)c=c<999?c+1:c-1;S.code=c;S.s='lobby';draw()},
- join(){const v=$('#code').value.trim();if(!/^[1-9]\d\d$/.test(v)){$('#err').textContent='De code heeft 3 cijfers.';return}if(S.r===3&&cnt(+v)===3){$('#err').textContent='Deze code is voor alleen de tablets. Laat een nieuwe maken met de bijrijder erbij.';return}S.code=+v;S.s='lobby';draw()},
- start(){S.s='play';S.t0=Date.now();S.pts=0;S.got=[];store();play()},
- again(){S.code+=2;if(S.code>999)S.code-=900;S.s='lobby';draw()}};
+const A={home(){S={s:'home'};draw()},qr(){S={s:'qr'};draw()},test(){fart(1.1)},back(){S.s='lobby';draw()},role(b){const r=+b.dataset.i,c=S.join;if(c&&r===3&&cnt(c)===3){S={s:'code',r};draw();$('#err').textContent='Dit spel is zonder bijrijder gestart. Begin een nieuw spel met de bijrijder erbij.';return}S=c?{s:'lobby',r,code:c}:{s:'code',r};draw()},
+ make(b){const four=S.r===3||$('#bij').checked;S.code=100+(Math.random()*225|0)*4+(+b.dataset.m)*2+(four?1:0);S.s='lobby';draw()},
+ join(){const v=$('#code').value.trim();if(!/^[1-9]\d\d$/.test(v)){$('#err').textContent='De code heeft 3 cijfers.';return}if(S.r===3&&cnt(+v)===3){$('#err').textContent='Deze code is voor alleen de tablets. Begin een nieuw spel met de bijrijder erbij.';return}S.code=+v;S.s='lobby';draw()},
+ start(){S.s='play';S.t0=Math.ceil((Date.now()+3000)/15000)*15000;beep(600);S.pts=0;S.got=[];store();play()},
+ again(){S.code+=4;if(S.code>999)S.code-=900;S.s='lobby';draw()},other(){S.code+=2;if(S.code>999)S.code-=900;S.s='lobby';draw()}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.a)A[b.dataset.a](b)});
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(b)press(b);wipe(e)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(b)press(b);wipe(e);if(S.s==='play'&&mode(S.code)&&!e.target.closest('[data-a]'))poke(e.target.closest('#ball,[data-p]'))});
 document.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')wipe(e)});
-document.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-c]');if(b&&(e.key==='Enter'||e.key===' '))press(b)});
+document.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-c]');if(b&&(e.key==='Enter'||e.key===' '))press(b);const p=e.target.closest?.('#ball,[data-p]');if(p&&(e.key==='Enter'||e.key===' '))poke(p)});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 window.claude?.hot?.snapshot?.(()=>S);
-S.s==='play'?play():draw();
+const uit=()=>{const m=/^#spel([1-9]\d\d)$/.exec(location.hash);if(!m)return false;try{history.replaceState(null,'',location.pathname)}catch{}S={s:'home',join:+m[1]};return true};
+addEventListener('hashchange',()=>uit()&&draw());
+uit();S.s==='play'?play():draw();
 }
 </script></body></html>
