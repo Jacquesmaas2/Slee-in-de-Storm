@@ -1,6 +1,6 @@
 # Slee in de storm
 
-Twee kerstspellen voor in de auto, met een eigen scherm per speler: Slee in de storm en Gekke boel.
+Vier spellen voor in de auto of op de bank, met een eigen scherm per speler: Vuurwerkshow, Voornemenmachine, Gekke boel en Slee in de storm.
 
 Spelen: https://jacquesmaas2.github.io/Slee-in-de-Storm/
 
